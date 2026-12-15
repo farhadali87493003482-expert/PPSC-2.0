@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPSC MCQ Practice Studio</title>
+<style>
+:root{--bg:#f4f6f5;--card:#fff;--tx:#1e2b29;--mu:#687875;--pr:#0f766e;--pr2:#115e59;--gold:#f0b429;--ok:#15803d;--bad:#b91c1c;--bd:#dce5e1;--soft:#e8f3f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(125deg,#0f766e,#134e4a);color:white;padding:18px 16px}
+.head{max-width:1000px;margin:auto;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}header h1{font-size:22px;margin:0}header p{font-size:13px;margin:3px 0 0;opacity:.88}
+.wrap{max-width:1000px;margin:auto;padding:16px}h2{font-size:19px;margin:8px 0 12px}h3{margin:0 0 8px}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 18px}
+button,.btn{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 13px;cursor:pointer}
+button:hover,.btn:hover{border-color:var(--pr)}button:disabled{opacity:.45;cursor:not-allowed}
+button.pr,nav button.on{background:var(--pr);border-color:var(--pr);color:white}button.gold{background:var(--gold);border-color:var(--gold);color:#3d2d00;font-weight:700}button.danger{color:var(--bad)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #18352c08}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.mu{color:var(--mu);font-size:13px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:8px 0 14px}.stat{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;text-align:center}.stat b{display:block;color:var(--pr);font-size:23px}
+.homegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.homebtn{padding:20px;text-align:left;min-height:120px}.homebtn b{display:block;font-size:18px;margin-bottom:5px;color:var(--pr)}
+label{display:block;font-weight:650;margin:12px 0 5px}input,textarea,select{font:inherit;width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:white;color:var(--tx)}textarea{min-height:230px;font:13px/1.5 ui-monospace,Consolas,monospace}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btns{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.pill{font-size:12px;border:1px solid var(--bd);border-radius:99px;padding:3px 9px;color:var(--mu)}.pill.bad{color:var(--bad);border-color:var(--bad)}.pill.due{color:#a16207;border-color:#d6a43a}
+.q{font-size:16px;font-weight:650;margin-bottom:10px}.q strong{color:var(--pr)}
+.opt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;margin:7px 0;padding:11px;border:2px solid var(--bd);border-radius:10px;background:white}
+.opt i{font-style:normal;font-weight:700;border-radius:50%;background:#edf1ef;width:25px;height:25px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.opt.ok{border-color:var(--ok);background:#e9f7ed;color:#14532d}.opt.no{border-color:var(--bad);background:#fff0f0;color:#991b1b}.opt.dim{opacity:.65}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}.tile{background:var(--soft);border-radius:10px;padding:12px;text-align:center}.tile b{display:block;font-size:24px;color:var(--pr)}
+.sn{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.searchbox{margin-bottom:12px}.selectlist{max-height:210px;overflow:auto;border:1px solid var(--bd);border-radius:10px;padding:5px;background:#fff}.pick{display:block;width:100%;text-align:left;border:0;border-radius:7px;padding:9px}.pick.selected{background:var(--soft);color:var(--pr);font-weight:700}
+.empty{padding:20px;text-align:center;border:1px dashed var(--bd);border-radius:12px;color:var(--mu)}
+.modal{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;padding:12px;z-index:5}.modal[hidden]{display:none}.modalbox{background:var(--card);border-radius:15px;padding:18px;max-width:720px;width:100%;max-height:85vh;overflow:auto}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}.homegrid,.grid2{grid-template-columns:1fr}.wrap{padding:11px}.tiles{gap:5px}.tile{padding:8px}}
+</style></head>
+<body>
+<header><div class="head"><div><h1>PPSC MCQ Practice Studio</h1><p>Build your question bank, take topic-wise quizzes and revise in 50-MCQ daily sets.</p></div><div class="mu" style="color:#e4f4ef">Your data stays in this browser</div></div></header>
+<div class="wrap">
+<div class="stats" id="stats"></div>
+<nav id="nav">
+<button data-tab="home" class="on">Home</button><button data-tab="today">Daily Practice</button><button data-tab="library">Question Bank</button><button data-tab="add">Add MCQs</button><button data-tab="schedule">Revision Schedule</button><button data-tab="backup">Backup</button>
+</nav>
+<main id="view"></main>
+</div>
+<div class="modal" id="modal" hidden><div class="modalbox"><div class="row"><h3 id="modalTitle">Questions</h3><button data-act="close-modal">Close ✕</button></div><div id="modalBody"></div></div></div>
+<script>
+const KEY='ppsc_practice_studio_v1',OLD='quizzes',STUDIO='mcq_studio_v2',INTERVALS=[2,4,7,14,30],LETTERS='ABCDEFGH';
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const addDays=(s,n)=>{let [y,m,d]=s.split('-').map(Number),x=new Date(y,m-1,d+n);return [x.getFullYear(),String(x.getMonth()+1).padStart(2,'0'),String(x.getDate()).padStart(2,'0')].join('-')};
+const nice=s=>new Date(s+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function parseQuestions(txt){
+ const out=[];let bad=0,cur={q:'',o:[],a:-1};
+ const flush=()=>{if(cur.q&&cur.o.length>=2&&cur.a>=0&&cur.a<cur.o.length)out.push({q:cur.q,o:cur.o,a:cur.a});else if(cur.q||cur.o.length)bad++;cur={q:'',o:[],a:-1}};
+ for(const raw of txt.replace(/\r/g,'').split('\n')){
+  const l=raw.trim();if(!l||/^-{3,}$/.test(l)||/^(heading|topic)\s*:/i.test(l))continue;
+  if(l.includes('|')){let p=l.split('|').map(x=>x.trim());if(p.length>=4){flush();let opts=p.slice(1,-1),last=p[p.length-1],a=last.length===1?'abcdefgh'.indexOf(last.toLowerCase()):opts.findIndex(x=>x.toLowerCase()===last.toLowerCase());let q=p[0].replace(/^\s*\d+\s*[\.\)\-:]\s*/,'');if(q&&a>=0&&a<opts.length)out.push({q,o:opts,a});else bad++;continue}}
+  let m=l.match(/^(?:ans(?:wer)?|correct(?:\s+answer)?)\s*[:\-=]\s*\(?([A-Ha-h])\)?(?:[\s\.\)].*)?$/i);
+  if(m){cur.a='abcdefgh'.indexOf(m[1].toLowerCase());flush();continue}
+  m=l.match(/^(?:ans(?:wer)?|correct(?:\s+answer)?)\s*[:\-=]\s*(.+)$/i);if(m){cur.a=cur.o.findIndex(x=>x.toLowerCase()===m[1].trim().toLowerCase());flush();continue}
+  m=l.match(/^\(?([A-Ha-h])[\)\.\:]\s*(.+)$/);if(m&&cur.q){cur.o.push(m[2].trim());continue}
+  if(cur.o.length)flush();cur.q=cur.q?cur.q+' '+l.replace(/^\s*(?:Q\.?\s*)?\d+\s*[\.\)\-:]\s*/i,''):l.replace(/^\s*(?:Q\.?\s*)?\d+\s*[\.\)\-:]\s*/i,'');
+ }
+ flush();return{out,bad};
+}
+function normalizeOld(x){return{id:x.id||uid(),heading:String(x.heading||'General'),topic:String(x.topic||'General'),qs:(x.questions||[]).map(q=>({q:q.questionText,o:(q.options||[]).map(o=>o.text),a:(q.options||[]).findIndex(o=>o.isCorrect)})).filter(q=>q.q&&q.a>=0),rev:{}}}
+function normalizeStudio(x){return{id:x.id||uid(),heading:x.heading||'General',topic:x.topic||'General',qs:x.qs||[],rev:x.rev||{}}}
+function load(){
+ try{let x=JSON.parse(localStorage.getItem(KEY));if(x?.quizzes)return{quizzes:x.quizzes.map(normalizeStudio)};}catch(e){}
+ try{let x=JSON.parse(localStorage.getItem(STUDIO));if(x?.quizzes)return{quizzes:x.quizzes.map(normalizeStudio)}}catch(e){}
+ try{let x=JSON.parse(localStorage.getItem(OLD));if(Array.isArray(x)&&x.length)return{quizzes:x.map(normalizeOld)}}catch(e){}
+ return{quizzes:[]};
+}
+let DB=load(),view='home',editId=null,practice=null,selector={subject:'',topic:'',searchSubject:'',searchTopic:''};
+function save(){localStorage.setItem(KEY,JSON.stringify(DB));}
+const quiz=id=>DB.quizzes.find(q=>q.id===id),sets=q=>Math.floor(q.qs.length/50),rev=(q,i)=>q.rev[i]||{stage:0,due:null,log:[]};
+function allSets(){let a=[];DB.quizzes.forEach(q=>{for(let i=0;i<sets(q);i++)a.push({q,i,r:rev(q,i)})});return a}
+function stats(){let A=allSets(),t=today();$('stats').innerHTML=[[DB.quizzes.reduce((n,q)=>n+q.qs.length,0),'MCQs in bank'],[DB.quizzes.length,'topics'],[A.filter(x=>!x.r.due).length,'new 50-MCQ sets'],[A.filter(x=>x.r.due&&x.r.due<=t).length,'sets due']].map(x=>`<div class="stat"><b>${x[0]}</b><span class="mu">${x[1]}</span></div>`).join('')}
+function setRow(q,i){let r=rev(q,i),t=today(),st=!r.due?'New – not started':r.due<t?'Overdue · '+Math.round((new Date(t)-new Date(r.due))/86400000)+' day(s)':r.due===t?'Due today':'Next: '+nice(r.due);return `<div class="card"><div class="row"><div><b>${esc(q.heading)} › ${esc(q.topic)} · Set ${i+1}</b><div class="mu">50 MCQs · level ${r.stage}${r.last!=null?' · last score '+r.last+'%':''}</div></div><span class="pill ${r.due&&r.due<=t?'due':''}">${st}</span></div><div class="btns"><button class="pr" data-act="daily-start" data-q="${q.id}" data-i="${i}">Practice set</button><button data-act="read-set" data-q="${q.id}" data-i="${i}">Read answers</button></div></div>`}
+function home(){return `<div class="card"><h2>Welcome to your PPSC practice studio</h2><p class="mu">Choose a practice mode. Both modes use the same question bank.</p><div class="homegrid">
+<button class="homebtn" data-act="take-open"><b>Take a Quiz →</b>Choose a subject and topic, then practise the available MCQs with instant answer feedback.</button>
+<button class="homebtn" data-act="daily-open"><b>Daily Quiz Practice →</b>Practise fixed 50-MCQ sets organised by subject and topic, with a revision schedule.</button>
+<button class="homebtn" data-tab="add"><b>＋ Add New MCQs</b>Paste MCQs into your subject and topic question bank.</button>
+<button class="homebtn" data-tab="library"><b>Question Bank</b>Browse, edit, export and manage your subjects and topics.</button>
+</div></div>`}
+function renderSelector(mode){
+ let subjects=[...new Set(DB.quizzes.map(q=>q.heading))].sort(),filtered=subjects.filter(s=>s.toLowerCase().includes(selector.searchSubject.toLowerCase()));
+ let topics=[...new Set(DB.quizzes.filter(q=>q.heading===selector.subject).map(q=>q.topic))].sort(),ft=topics.filter(t=>t.toLowerCase().includes(selector.searchTopic.toLowerCase()));
+ return `<div class="card"><div class="row"><div><h2>${mode==='daily'?'Daily Quiz Practice':'Take a Quiz'}</h2><div class="mu">Search and select a subject, then choose its topic.</div></div><button data-tab="home">← Home</button></div>
+ ${!DB.quizzes.length?'<div class="empty">No questions yet. Add MCQs first.</div>':`
+ <div class="grid2"><div><label>Search subject</label><input id="subjectSearch" class="searchbox" placeholder="Type to find a subject…" value="${esc(selector.searchSubject)}"><div class="selectlist" id="subjects">${filtered.map(s=>`<button class="pick ${s===selector.subject?'selected':''}" data-act="choose-subject" data-value="${esc(s)}">${esc(s)}</button>`).join('')||'<div class="mu">No matching subjects.</div>'}</div></div>
+ <div><label>Search topic</label><input id="topicSearch" class="searchbox" placeholder="${selector.subject?'Type to find a topic…':'Select a subject first'}" ${selector.subject?'':'disabled'} value="${esc(selector.searchTopic)}"><div class="selectlist" id="topics">${ft.map(t=>`<button class="pick ${t===selector.topic?'selected':''}" data-act="choose-topic" data-value="${esc(t)}">${esc(t)}</button>`).join('')||'<div class="mu">Select a subject to see topics.</div>'}</div></div></div>
+ <div class="card" style="background:var(--soft)"><b>Selected:</b> ${selector.subject?esc(selector.subject):'No subject'} ${selector.topic?' › '+esc(selector.topic):' · No topic'}<div class="mu">${selector.topic?(mode==='daily'?(sets(DB.quizzes.find(q=>q.heading===selector.subject&&q.topic===selector.topic)||{qs:[]})+' complete 50-MCQ sets available.'):((DB.quizzes.filter(q=>q.heading===selector.subject&&q.topic===selector.topic).reduce((n,q)=>n+q.qs.length,0))+' MCQs available.')):'Choose both fields to continue.'}</div></div>
+ <div class="btns"><button class="pr" data-act="start-selected" data-mode="${mode}" ${!selector.subject||!selector.topic?'disabled':''}>${mode==='daily'?'Open Daily Sets':'Start Quiz'}</button></div>`}</div>`;
+}
+function addView(){let q=editId?quiz(editId):null;let headings=[...new Set(DB.quizzes.map(q=>q.heading))].sort();return `<div class="card"><div class="row"><h2>${q?'Edit MCQs':'Add MCQs to Question Bank'}</h2><button data-tab="library">← Back</button></div><div class="grid2"><div><label>Subject</label><input id="subject" list="subjectsList" value="${q?esc(q.heading):''}" placeholder="e.g. Pakistan Studies"><datalist id="subjectsList">${headings.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div><div><label>Topic</label><input id="topic" value="${q?esc(q.topic):''}" placeholder="e.g. Constitution"></div></div>
+ <label>Paste MCQs</label><textarea id="mcqText" placeholder="1. What is the capital of France?&#10;a) Berlin&#10;b) Madrid&#10;c) Paris&#10;d) Rome&#10;Answer: c)">${q?esc(qsText(q.qs)):''}</textarea><p class="mu">Supported formats: numbered questions with a), b), c), d) and an Answer: line; or one-line format: Question | A | B | C | D | C. If the same subject and topic already exist, new questions are added to it.</p><div id="message" class="mu"></div><div class="btns"><button class="pr" data-act="save-mcqs">${q?'Update topic':'Save MCQs'}</button>${q?'<button data-act="cancel-edit">Cancel</button>':''}</div></div>`}
+function qsText(qs){return qs.map((m,i)=>`${i+1}. ${m.q}\n${m.o.map((o,k)=>String.fromCharCode(97+k)+') '+o).join('\n')}\nAnswer: ${String.fromCharCode(97+m.a)})`).join('\n\n')}
+function library(){if(!DB.quizzes.length)return '<div class="card empty">Your question bank is empty. Add your first MCQs.</div>';let g={};DB.quizzes.forEach(q=>(g[q.heading]=g[q.heading]||[]).push(q));let h='';for(let subject in g){h+=`<h2>${esc(subject)}</h2>`;g[subject].forEach(q=>{h+=`<div class="card"><div class="row"><div><b>${esc(q.topic)}</b><div class="mu">${q.qs.length} MCQs · ${sets(q)} complete 50-MCQ sets${q.qs.length%50?' · '+q.qs.length%50+' remaining':''}</div></div><div class="btns"><button data-act="edit" data-q="${q.id}">Edit</button><button data-act="export-topic" data-q="${q.id}">Export</button><button class="danger" data-act="delete-topic" data-q="${q.id}">Delete</button></div></div><div class="btns"><button class="pr" data-act="take-topic" data-q="${q.id}">Take quiz</button>${sets(q)?`<button data-act="daily-topic" data-q="${q.id}">Daily sets (${sets(q)})</button>`:''}</div></div>`})}return h}
+function todayView(){let A=allSets(),t=today(),due=A.filter(s=>s.r.due&&s.r.due<=t),fresh=A.filter(s=>!s.r.due);let h=`<div class="row"><div><h2>Daily Quiz Practice</h2><div class="mu">Today: ${nice(t)} · Each set contains exactly 50 MCQs.</div></div><button data-act="daily-open" class="pr">Choose subject & topic</button></div><h2>Revisions due (${due.length})</h2>`;h+=due.length?due.map(s=>setRow(s.q,s.i)).join(''):'<div class="card empty">Nothing is due today. Start a new 50-MCQ set below.</div>';h+=`<h2>New sets to start (${fresh.length})</h2>`+(fresh.length?fresh.map(s=>setRow(s.q,s.i)).join(''):'<div class="card empty">No new complete sets available.</div>');return h}
+function schedule(){let g={};allSets().filter(s=>s.r.due).forEach(s=>(g[s.r.due]=g[s.r.due]||[]).push(s));let keys=Object.keys(g).sort();return keys.length?keys.map(k=>`<h2>${k<today()?'Overdue':k===today()?'Today':k===addDays(today(),1)?'Tomorrow':nice(k)}</h2>`+g[k].map(s=>`<div class="card"><b>${esc(s.q.heading)} › ${esc(s.q.topic)} · Set ${s.i+1}</b><div class="mu">Level ${s.r.stage} · next revision ${nice(k)}</div></div>`).join('')).join(''):'<div class="card empty">No revision dates yet. Score at least 90% on a daily set to begin its revision cycle.</div>'}
+function practiceView(){let p=practice,n=Math.ceil(p.qs.length/p.size),a=p.set*p.size,b=Math.min(a+p.size,p.qs.length),score=Object.keys(p.ans).filter(k=>p.qs[k].a===p.ans[k]).length;let nav=n>1?`<div class="sn">${Array.from({length:n},(_,i)=>`<button class="${i===p.set?'pr':''}" data-act="jump" data-i="${i}">Set ${i+1}</button>`).join('')}</div>`:'';let h=`<div class="card"><div class="row"><div><h2>${esc(p.title)}</h2><div class="mu">Set ${p.set+1} of ${n} · Questions ${a+1}–${b}</div></div><div><b style="color:var(--pr)">Score ${score} / ${Object.keys(p.ans).length}</b><div class="mu">${Object.keys(p.ans).length} answered</div></div></div></div>${nav}`;for(let i=a;i<b;i++){let m=p.qs[i],chosen=p.ans[i];h+=`<div class="card"><div class="q"><strong>${i+1}.</strong> ${esc(m.q)}</div>${m.o.map((o,k)=>{let c=chosen===undefined?'':k===m.a?'ok':k===chosen?'no':'dim';return `<button class="opt ${c}" data-act="answer" data-i="${i}" data-k="${k}" ${chosen!==undefined?'disabled':''}><i>${LETTERS[k]}</i><span>${esc(o)}</span></button>`}).join('')}</div>`}h+=`${nav}<div class="btns" style="justify-content:center"><button class="gold" data-act="finish-set">Finish ${p.daily?'daily ':''}set</button><button data-act="exit-practice">Exit</button></div>`;return h}
+function resultView(){let p=practice,a=p.set*p.size,b=Math.min(a+p.size,p.qs.length),att=0,sc=0,wrong=[];for(let i=a;i<b;i++)if(p.ans[i]!==undefined){att++;if(p.ans[i]===p.qs[i].a)sc++;else wrong.push(i)}let pct=Math.round(sc*100/(b-a));let h=`<div class="card" style="text-align:center"><h2>Results · Set ${p.set+1}</h2><div class="mu">${esc(p.title)}</div><div class="tiles"><div class="tile"><b>${b-a}</b>Total</div><div class="tile"><b>${att}</b>Attempted</div><div class="tile"><b>${sc} / ${b-a}</b>Score</div></div>`;if(p.daily){let r=quiz(p.qid).rev[p.set],passed=pct>=90;h+=`<div class="card"><b>${pct}% · ${passed?'Passed — revision level advanced':'Below 90% — level unchanged'}</b><div class="mu">${r?.due?'Next revision: '+nice(r.due):'Attempt again to progress.'}</div></div>`}h+=`<div class="btns" style="justify-content:center">${p.set<Math.ceil(p.qs.length/p.size)-1?'<button class="pr" data-act="next-set">Next set →</button>':''}<button data-act="retry">Retry set</button><button data-act="exit-practice">Back</button></div></div>`;if(wrong.length)h+=`<h2>Review incorrect answers (${wrong.length})</h2>`+wrong.map(i=>{let m=p.qs[i];return `<div class="card"><div class="q"><strong>${i+1}.</strong> ${esc(m.q)}</div>${m.o.map((o,k)=>`<div class="opt ${k===m.a?'ok':k===p.ans[i]?'no':'dim'}"><i>${LETTERS[k]}</i>${esc(o)}${k===m.a?' <b>(Correct)</b>':k===p.ans[i]?' <b>(Your answer)</b>':''}</div>`).join('')}</div>`}).join('');return h}
+function render(){stats();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===view));let v=$('view');if(view==='home')v.innerHTML=home();else if(view==='take-select')v.innerHTML=renderSelector('take');else if(view==='daily-select')v.innerHTML=renderSelector('daily');else if(view==='today')v.innerHTML=todayView();else if(view==='library')v.innerHTML=library();else if(view==='add')v.innerHTML=addView();else if(view==='schedule')v.innerHTML=schedule();else if(view==='practice')v.innerHTML=practiceView();else if(view==='result')v.innerHTML=resultView();else if(view==='backup')v.innerHTML=`<div class="card"><h2>Backup and restore</h2><p class="mu">Your MCQs and revision history are saved in this browser. Export backups regularly.</p><div class="btns"><button class="pr" data-act="backup-export">Export backup</button><label class="btn" style="margin:0">Import JSON<input id="importFile" type="file" accept=".json" hidden></label><button class="danger" data-act="reset">Erase all data</button></div><div id="backupMsg" class="mu"></div></div>`;if(view==='take-select'||view==='daily-select')bindSearch();if(view==='backup')$('importFile').addEventListener('change',importBackup)}
+function bindSearch(){let s=$('subjectSearch'),t=$('topicSearch');s?.addEventListener('input',()=>{selector.searchSubject=s.value;let pos=s.selectionStart;render();$('subjectSearch').focus();$('subjectSearch').setSelectionRange(pos,pos)});t?.addEventListener('input',()=>{selector.searchTopic=t.value;let pos=t.selectionStart;render();$('topicSearch').focus();$('topicSearch').setSelectionRange(pos,pos)})}
+function start(q,daily){if(daily){let total=sets(q);if(!total){alert('This topic needs at least 50 MCQs to create its first daily set.');return}practice={title:q.heading+' › '+q.topic,qs:q.qs.slice(0,total*50),size:50,qid:q.id,daily:true,set:0,ans:{}}}else practice={title:q.heading+' › '+q.topic,qs:q.qs,size:50,qid:q.id,daily:false,set:0,ans:{}};view='practice';render();scrollTo(0,0)}
+function finish(){let p=practice,a=p.set*p.size,b=Math.min(a+p.size,p.qs.length),att=0,sc=0;for(let i=a;i<b;i++)if(p.ans[i]!==undefined){att++;if(p.ans[i]===p.qs[i].a)sc++}if(att<b-a&&!confirm(`You answered ${att} of ${b-a}. Unanswered questions count as wrong. Finish this set?`))return;if(p.daily){let q=quiz(p.qid),t=today(),pct=Math.round(sc*100/(b-a)),r=q.rev[p.set]||(q.rev[p.set]={stage:0,due:null,log:[]});r.log.push(t);r.last=pct;if(pct>=90){r.stage++;r.due=addDays(t,INTERVALS[Math.min(r.stage-1,INTERVALS.length-1)])}else if(r.stage>0)r.due=addDays(t,INTERVALS[Math.min(r.stage-1,INTERVALS.length-1)]);save()}view='result';render();scrollTo(0,0)}
+function readSet(q,i){$('modalTitle').textContent=q.heading+' › '+q.topic+' · Set '+(i+1);$('modalBody').innerHTML=q.qs.slice(i*50,(i+1)*50).map((m,n)=>`<div class="card"><b>${i*50+n+1}. ${esc(m.q)}</b><div class="mu">${m.o.map((o,k)=>`${LETTERS[k]}) ${esc(o)}${k===m.a?' ✓':''}`).join('<br>')}</div></div>`).join('');$('modal').hidden=false}
+function download(name,data,type){let u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=u;a.download=name.replace(/[^a-z0-9_-]/gi,'_')+'.'+(type.includes('json')?'json':'txt');a.click();URL.revokeObjectURL(u)}
+function importBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result),arr=d.quizzes;if(!Array.isArray(arr))throw 0;DB={quizzes:arr.map(x=>x.qs?normalizeStudio(x):normalizeOld(x))};save();render();alert('Backup imported.')}catch(x){alert('Invalid backup file.')}};r.readAsText(f)}
+document.addEventListener('click',e=>{
+ let b=e.target.closest('[data-act],[data-tab]');if(!b)return;let act=b.dataset.act,tab=b.dataset.tab;
+ if(tab){view=tab;editId=null;practice=null;render();return}
+ if(act==='take-open'||act==='daily-open'){selector={subject:'',topic:'',searchSubject:'',searchTopic:''};view=act==='take-open'?'take-select':'daily-select';render()}
+ else if(act==='choose-subject'){selector.subject=b.dataset.value;selector.topic='';selector.searchTopic='';render()}
+ else if(act==='choose-topic'){selector.topic=b.dataset.value;render()}
+ else if(act==='start-selected'){let q=DB.quizzes.find(x=>x.heading===selector.subject&&x.topic===selector.topic);if(q)start(q,b.dataset.mode==='daily')}
+ else if(act==='save-mcqs'){let h=$('subject').value.trim(),t=$('topic').value.trim(),{out,bad}=parseQuestions($('mcqText').value);if(!h||!t){$('message').textContent='Enter both subject and topic.';return}if(!out.length){$('message').textContent='No valid MCQs found. Check the format.';return}if(editId){let q=quiz(editId);q.heading=h;q.topic=t;q.qs=out;editId=null}else{let q=DB.quizzes.find(x=>x.heading===h&&x.topic===t);if(q)q.qs=q.qs.concat(out);else DB.quizzes.push({id:uid(),heading:h,topic:t,qs:out,rev:{}})}save();view='library';render();alert(`Saved ${out.length} MCQs.${bad?' Skipped '+bad+' badly formatted question(s).':''}`)}
+ else if(act==='edit'){editId=b.dataset.q;view='add';render()}
+ else if(act==='cancel-edit'){editId=null;view='library';render()}
+ else if(act==='delete-topic'){let q=quiz(b.dataset.q);if(confirm(`Delete ${q.heading} › ${q.topic} and its revision history?`)){DB.quizzes=DB.quizzes.filter(x=>x.id!==q.id);save();render()}}
+ else if(act==='export-topic'){let q=quiz(b.dataset.q);download(q.heading+'-'+q.topic,JSON.stringify({quizzes:[q]},null,2),'application/json')}
+ else if(act==='take-topic'){start(quiz(b.dataset.q),false)}
+ else if(act==='daily-topic'){start(quiz(b.dataset.q),true)}
+ else if(act==='daily-start'){start(quiz(b.dataset.q),true);practice.set=+b.dataset.i;render()}
+ else if(act==='read-set')readSet(quiz(b.dataset.q),+b.dataset.i)
+ else if(act==='answer'){let i=+b.dataset.i;if(practice.ans[i]===undefined){practice.ans[i]=+b.dataset.k;let y=scrollY;render();scrollTo(0,y)}}
+ else if(act==='finish-set')finish()
+ else if(act==='jump'){practice.set=+b.dataset.i;view='practice';render();scrollTo(0,0)}
+ else if(act==='next-set'){practice.set++;practice.ans={};view='practice';render();scrollTo(0,0)}
+ else if(act==='retry'){let a=practice.set*practice.size,bnd=Math.min(a+practice.size,practice.qs.length);for(let i=a;i<bnd;i++)delete practice.ans[i];view='practice';render();scrollTo(0,0)}
+ else if(act==='exit-practice'){practice=null;view='home';render()}
+ else if(act==='close-modal')$('modal').hidden=true
+ else if(act==='backup-export')download('ppsc-mcq-practice-backup-'+today(),JSON.stringify(DB,null,2),'application/json')
+ else if(act==='reset'){if(confirm('Erase all MCQs and revision history?')){DB={quizzes:[]};save();view='home';render()}}
+});
+document.addEventListener('click',e=>{if(e.target.id==='modal')$('modal').hidden=true});
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.tab;editId=null;practice=null;render()}));
+render();
+</script></body></html>
